@@ -1,49 +1,80 @@
 import TaskList from './components/TaskList.jsx';
 import './App.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
 
-const TASKS = [
-  {
-    id: 1,
-    title: 'Mow the lawn',
-    isComplete: false,
-  },
-  {
-    id: 2,
-    title: 'Cook Pasta',
-    isComplete: true,
-  },
-];
+const API_URL = 'PLACEHOLDER';
 
 const App = () => {
-  const [tasks, setTasks] = useState(TASKS);
+  const [tasks, setTasks] = useState([]);
+
+  // GET request
+  useEffect(() => {
+    axios.get(`${API_URL}/tasks`)
+      .then((response) => {
+        setTasks(response.data);
+      })
+      .catch((error) => {
+        console.log('Error retrieving tasks:', error);
+      });
+  }, []);
+
+  // PATCH request - change task completion status
   const toggleTask = (id) => {
-    const updatedTasks = tasks.map((task) => {
-      if (task.id === id) {
-        return {
-          ...task, isComplete: !task.isComplete,
-        };
-      }
-      return task;
-    });
-    setTasks(updatedTasks);
+    const task = tasks.find((task) => task.id === id);
+
+    if (task.isComplete) {
+      axios.patch(`${API_URL}/tasks/${id}/mark_incomplete`)
+        .then(() => {
+          const updatedTasks = tasks.map((task) => {
+            if (task.id === id) {
+              return { ...task, isComplete: false };
+            }
+            return task;
+          });
+          setTasks(updatedTasks);
+        })
+        .catch((error) => {
+          console.log('Error updating task:', error);
+        });
+    } else {
+      axios.patch(`${API_URL}/tasks/${id}/mark_complete`)
+        .then(() => {
+          const updatedTasks = tasks.map((task) => {
+            if (task.id === id) {
+              return { ...task, isComplete: true };
+            }
+            return task;
+          });
+          setTasks(updatedTasks);
+        })
+        .catch((error) => {
+          console.log('Error updating tasks:', error);
+        });
+    }
   };
+
   const deleteTask = (id) => {
-    const updatedTasks = tasks.filter((task) => {
-      return task.id !== id;
-    });
-    setTasks(updatedTasks);
+    axios.delete(`${API_URL}/tasks/${id}`)
+      .then(() => {
+        const updatedTasks = tasks.filter((task) => task.id !== id);
+        setTasks(updatedTasks);
+      })
+      .catch((error) => {
+        console.log('Error deleting task:', error);
+      });
   };
+
   return (
     <div className="App">
       <header className="App-header">
         <h1>Ada&apos;s Task List</h1>
       </header>
       <main>
-        <div>{<TaskList 
-        tasks={tasks}
-        toggleTask={toggleTask}
-        deleteTask={deleteTask} 
+        <div>{<TaskList
+          tasks={tasks}
+          toggleTask={toggleTask}
+          deleteTask={deleteTask}
         />}</div>
       </main>
     </div>
