@@ -3,7 +3,7 @@ import './App.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
-const API_URL = 'PLACEHOLDER';
+const API_URL = 'https://task-list-api-qh33.onrender.com';
 
 const App = () => {
   const [tasks, setTasks] = useState([]);
