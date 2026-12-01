@@ -9,10 +9,18 @@ const App = () => {
   const [tasks, setTasks] = useState([]);
 
   // GET request
+  // GET request
   useEffect(() => {
     axios.get(`${API_URL}/tasks`)
       .then((response) => {
-        setTasks(response.data);
+        const formattedTasks = response.data.map((task) => {
+          return {
+            ...task,
+            isComplete: task.is_complete,
+          };
+        });
+
+        setTasks(formattedTasks);
       })
       .catch((error) => {
         console.log('Error retrieving tasks:', error);
