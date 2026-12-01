@@ -33,8 +33,6 @@ Task.propTypes = {
   isComplete: PropTypes.bool.isRequired,
   toggleTask: PropTypes.func.isRequired,
   deleteTask: PropTypes.func.isRequired,
-  toggleTask: PropTypes.func.isRequired,
-  deleteTask: PropTypes.func.isRequired,
 };
 
 export default Task;
