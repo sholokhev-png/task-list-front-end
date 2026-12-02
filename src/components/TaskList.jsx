@@ -28,8 +28,8 @@ TaskList.propTypes = {
       isComplete: PropTypes.bool.isRequired,
     }),
   ).isRequired,
-    toggleTask: PropTypes.func.isRequired,
-    deleteTask: PropTypes.func.isRequired,
+  toggleTask: PropTypes.func.isRequired,
+  deleteTask: PropTypes.func.isRequired,
 };
 
 export default TaskList;
