@@ -1,4 +1,5 @@
 import TaskList from './components/TaskList.jsx';
+import NewTaskForm from './components/NewTaskForm.jsx';
 import './App.css';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
@@ -73,12 +74,28 @@ const App = () => {
       });
   };
 
+  const addTask = (title) => {
+    axios.post(`${API_URL}/tasks`, {
+        title: title,
+        description: ''
+    })
+        .then((response) => {
+            const updatedTasks = [...tasks, response.data];
+            setTasks(updatedTasks);
+        })
+        .catch((error) => {
+            console.log('Error adding task:', error);
+        });
+  };
+
   return (
     <div className="App">
       <header className="App-header">
         <h1>Ada&apos;s Task List</h1>
       </header>
       <main>
+        <NewTaskForm addTask={addTask} />
+
         <div>{<TaskList
           tasks={tasks}
           toggleTask={toggleTask}
